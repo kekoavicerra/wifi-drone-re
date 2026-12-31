@@ -24,6 +24,18 @@ The drone is flown from an Android app over its own open Wi-Fi network. I revers
 
 Full detail is in writeup/security.md.
 
+Full detail is in writeup/security.md.
+
+## The client
+
+I use AI to write these two files from the reversed protocol to test it against the real drone:
+
+- `packet.py` builds the 8-byte control packet the stick values, the button byte, and the XOR checksum the same format the app produces.
+- `client.py` sends those packets over UDP to the drone at `192.168.4.153:8090`, the same way the app does, repeating each command so it gets through.
+
+To test it, I connected a laptop that had never been paired with the drone to the drone's open Wi-Fi, took the propellers off for safety, and sent my own packets. The motors spun from my crafted take-off packet which proved two things: my protocol decode was correct, and nothing stops an unknown device from controlling the drone. I also sent a take-off packet with a deliberately broken checksum, and the drone ignored it so it does validate the checksum (catching errors) even though it never checks who's sending (no authentication).
+
+
 ## Responsible use
 
 This analysis was done only on my own device, in a controlled setting, for educational purposes. It documents weaknesses to understand them, not to attack anyone else's device.
