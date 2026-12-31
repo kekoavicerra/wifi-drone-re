@@ -77,4 +77,4 @@ sent roughly every 0.8 seconds.
 ## Further work
 
 - Identify what `42 77` does — it's referenced in the code but never appeared in capture.
-- Determine whether the `08` "rotate" button bit and the `42 78` camera flip are the
+- Determine whether the `08` "rotate" button bit and the `42 78` camera flip are the same feature or two different one.
