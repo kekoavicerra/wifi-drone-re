@@ -24,8 +24,6 @@ The drone is flown from an Android app over its own open Wi-Fi network. I revers
 
 Full detail is in writeup/security.md.
 
-Full detail is in writeup/security.md.
-
 ## The client
 
 I use AI to write these two files from the reversed protocol to test it against the real drone:
