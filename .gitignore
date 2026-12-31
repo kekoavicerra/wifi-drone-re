@@ -1,0 +1,9 @@
+# Big or private files live in the private drone-re-data repo, not here
+*.apk
+*.pcap
+*.pcapng
+*.bin
+*.gzf
+*.gar
+__pycache__/
+*.pyc
