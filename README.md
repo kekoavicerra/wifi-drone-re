@@ -36,5 +36,4 @@ PCAPdroid, Wireshark, JADX, Ghidra, ADB, Python.
 
 - client/ — the Python control client
 - writeup/ — the security findings and screenshots
-- notes/ — project notes
-- setup/ — setup scripts for the lab
+
