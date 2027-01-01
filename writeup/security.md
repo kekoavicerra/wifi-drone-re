@@ -21,6 +21,7 @@ my Evidence is a laptop that had never been paired with the drone, running code 
 Why is it important? Any device within Wi-Fi range can assume full control of the drone. There is no mechanism to distinguish the owner's controller from someone else.
 
 ![Control stream on UDP 8090](img/wireshark-control-packets.png)
+
 *The stick-control stream (`66 … 99` packets) on UDP 8090. Plain UDP, no encryption, no login — anyone on the drone's Wi-Fi can read or replay it.*
 
 ### checksum provides integrity, not authentication
@@ -32,6 +33,7 @@ That defends against accidental corruption. The checksum algorithm lives in the 
 Why is it important? The only gate on the control channel is a public and has a reproducible algorithm. Someone can find this algorithm and make command and send it to the drone.
 
 ![BaseCmd builds the packet](img/jadx-basecmd-fields.png)
+
 *The app's `BaseCmd` class, which builds the control packet and holds the checksum routine. The field names (`rollData`, `pitchData`, `yawData`, `powerVal`) match the stick bytes I decoded from traffic.*
 
 ### A Open unencrypted video and camera-command channel
@@ -41,9 +43,11 @@ The camera/video path is handled by the native library libCamera.so and runs ove
 Why is this important? Anyone on the access point can issue camera commands and passively capture the video stream.
 
 ![writeRotateCmd in libCamera.so](img/ghidra-writeRotateCmd.png)
+
 *`Socket::writeRotateCmd` in the native library `libCamera.so`. It sends a 2-byte command (`rotateCmd` = `0x42`, `DAT_00171455` = `0x78`) straight over UDP with `sendto` — no auth, no encryption. That `42 78` matches the flip command I captured in traffic.*
 
 ![Camera start command in the binary](img/ghidra-startCmd-4276.png)
+
 *The camera start command `42 76` sitting in `libCamera.so`'s command table, referenced by the UDP send code. Same `42 7x` family as flip (`42 78`) and camera-switch (`42 79`).*
 
 ## what could people do if they knew this?
@@ -53,6 +57,7 @@ Hijack. An attacker in Wi-Fi range joins the open AP, runs a client built from t
 Eavesdrop. An attacker passively captures the UDP video stream off the open network and reconstructs the JPEG frames.
 
 ![Button packets on UDP 8090](img/wireshark-button-packets.png)
+
 *Button-press packets isolated on UDP 8090. With no authentication, the same packets can be crafted and replayed by any device on the network.*
 
 ## Root cause
